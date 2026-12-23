@@ -18,6 +18,11 @@ while [[ $# -gt 1 && "$1" != "--output-dir" ]]; do shift; done
 cat "$file" > "$2/item.txt"
 FAKE
 printf '#!/usr/bin/env bash\n' > "$tmp/bin/ffmpeg"
+# transcribe.sh uses the Mac version of stat. GitHub runs this test on Linux,
+# so there a small stand-in gives the same "date name" line.
+if [[ "$(uname)" != "Darwin" ]]; then
+  printf '#!/usr/bin/env bash\nexec /usr/bin/stat -c "%%Y %%n" "$3"\n' > "$tmp/bin/stat"
+fi
 chmod +x "$tmp/bin/"*
 
 echo "second" > "$tmp/notes/a 08.36.10.opus"
