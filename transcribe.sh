@@ -51,7 +51,6 @@ while IFS= read -r f; do
   [[ -z "$f" ]] && continue
   n=$((n+1))
   base="$(basename "$f")"
-  stem="${base%.*}"
   ext="${base##*.}"
   echo "[$n/$count] $base"
 
@@ -61,11 +60,11 @@ while IFS= read -r f; do
   if mlx_whisper "$WORK/item.$ext" --model "$MODEL" --language "$LANGUAGE" \
        --output-dir "$WORK" --output-format txt --verbose False >/dev/null 2>&1 \
        && [[ -s "$WORK/item.txt" ]]; then
-    cp "$WORK/item.txt" "$OUTDIR/$stem.txt"
+    cp "$WORK/item.txt" "$OUTDIR/$base.txt"
     {
       echo "## $base"
       echo
-      cat "$OUTDIR/$stem.txt"
+      cat "$OUTDIR/$base.txt"
       echo; echo
     } >> "$COMBINED"
   else
