@@ -1,0 +1,9 @@
+.venv/
+.DS_Store
+*.opus
+*.m4a
+*.mp3
+*.ogg
+*.wav
+*.txt
+transcript.md
