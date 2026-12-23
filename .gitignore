@@ -1,6 +1,13 @@
 .venv/
 .DS_Store
 *.opus
+*.aiff
+*.aif
+*.aac
+*.flac
+*.mp4
+*.mov
+*.caf
 *.m4a
 *.mp3
 *.ogg
