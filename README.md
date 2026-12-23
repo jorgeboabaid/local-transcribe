@@ -1,5 +1,7 @@
 # Local transcribe
 
+[![Tests](https://github.com/jorgeboabaid/local-transcribe/actions/workflows/test.yml/badge.svg)](https://github.com/jorgeboabaid/local-transcribe/actions/workflows/test.yml)
+
 A shell script that turns a folder of voice notes into one text file, on a Mac with Apple Silicon. The audio stays on the computer.
 
 I made it for long WhatsApp voice notes in Portuguese. It puts the notes in order by file date, writes one text file per note and joins them all in `transcript.md`.
